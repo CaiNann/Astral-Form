@@ -1,0 +1,13 @@
+export component GameMap inherits Rectangle {
+    width: 100%;
+    height: 100%;
+    background: darkmagenta;
+    in property <image> map: @image-url("assets/maps/display_Ascent.png");
+
+    Image {
+        source: map;
+        width: 90%;
+        height: 90%;
+        image-fit: contain;
+    }
+}

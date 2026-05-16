@@ -1,18 +1,10 @@
 import { Button, VerticalBox } from "std-widgets.slint";
+import {GameMap} from "game-map.slint";
 
 export component AppWindow inherits Window {
-    in-out property <int> counter: 42;
-    callback request-increase-value();
-    VerticalBox {
-        Text {
-            text: "Counter: \{root.counter}";
-        }
-
-        Button {
-            text: "Increase value";
-            clicked => {
-                root.request-increase-value();
-            }
-        }
+    title: "Astral-Form";
+    in property <image> currentMap;
+    GameMap{
+        map: currentMap;
     }
 }
