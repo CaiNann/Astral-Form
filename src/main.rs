@@ -5,15 +5,15 @@ use std::error::Error;
 use std::path::Path;
 use slint::Image;
 
+mod app;
+
 slint::include_modules!();
 
 fn main() -> Result<(), Box<dyn Error>> {
     let ui = AppWindow::new()?;
-    let default_map_path = Path::new("ui/assets/maps/display_Ascent.png");
-    ui.set_currentMap(
-        Image::load_from_path(&default_map_path)
-            .expect("Error loading image")
-    );
+    
+    app::setup(&ui);
+    
     ui.run()?;
 
     Ok(())
